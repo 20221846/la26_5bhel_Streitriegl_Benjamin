@@ -1,0 +1,36 @@
+\chapter{Methodik}
+\label{cha:Methodik}
+
+\section{Systemarchitektur}
+\str
+Um eine klare Trennung zwischen Benutzeroberfläche, Geschäftslogik und Datenanbindung zu gewährleisten, wurde die Fitness-Anwendung modular entworfen. Die zentrale Benutzeroberfläche\index{User Interface} wird mit \emph{TypeScript}\index{TypeScript}\index[allgemein]{TypeScript} und komponentenbasierter UI-Architektur umgesetzt.
+
+Abb.~\ref{fig:architektur} zeigt die modulare Systemarchitektur der Anwendung als verlustfrei skalierbare \emph{Vektorgrafik}\index{Vektorgrafik}\index[allgemein]{Vektorgrafik}. Im Gegensatz zu Rasterbildern bleiben Linien, Pfeile und Beschriftungen bei beliebiger Vergrößerung gestochen scharf.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{architektur_vektor.pdf}
+  \caption{Modulare Systemarchitektur der Fitness-Anwendung (Vektorgrafik im PDF-Format).}
+  \label{fig:architektur}
+\end{figure}
+
+\section{Implementierung der Ernährungslogik}
+Ein zentraler Bestandteil der Ernährungsfunktion\index{Ernährungsfunktion} ist die Berechnung der verbleibenden Tageskalorien sowie der Makronährstoffverteilung. Listing~\ref{lst:kalorien} demonstriert eine typisierte Hilfsfunktion in TypeScript mit \emph{Syntaxhighlighting}\index{Syntaxhighlighting}\index[allgemein]{Syntaxhighlighting}.
+
+\begin{lstlisting}[language=TypeScript, caption={Berechnung des täglichen Kalorien- und Makronährstoffstatus in TypeScript.}, label={lst:kalorien}]
+interface NutritionEntry {
+  name: string;
+  calories: number;
+  proteinGrams: number;
+}
+
+export function calculateRemainingCalories(
+  dailyTarget: number,
+  entries: NutritionEntry[]
+): number {
+  const consumed = entries.reduce((sum, item) => sum + item.calories, 0);
+  return Math.max(0, dailyTarget - consumed);
+}
+\end{lstlisting}
+
+Wie in Listing~\ref{lst:kalorien} ersichtlich ist, sorgt die statische Typisierung von TypeScript bereits während der Entwicklung für eine hohe Fehlerrobustheit bei der Verarbeitung von Ernährungs- und Trainingsdaten\index{Trainingsprotokollierung}.

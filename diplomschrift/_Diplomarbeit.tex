@@ -1,0 +1,238 @@
+\documentclass[german,oneside,color]{htldipl}
+
+% Zulässige Class Options:
+% Hauptsprache: german (default), english
+% Doppelseitig: oneside (default), twoside
+% Syntax-Highlighting: color (default), black
+
+%\renewcommand{\familydefault}{\sfdefault}
+
+\graphicspath{{images/}}
+
+\include{Settings}
+
+\makeglossaries
+
+\loadglsentries{glossary}
+
+\addbibresource{literatur.bib}
+
+%%%----------------------------------------------------------
+
+\begin{document}
+
+%%%----------------------------------------------------------
+
+% Autorenkennzeichnung am rechten Seitenrand
+
+\normalmarginpar
+
+\newcommand{\str}{\marginpar{\scriptsize{\textit{$\rightarrow$ Streitriegl}}}}
+
+\newcommand{\but}{\marginpar{\scriptsize{\textit{$\rightarrow$ Butka}}}}
+
+% Alte Autorenmakros deaktivieren
+
+\newcommand{\mam}{}
+\newcommand{\mue}{}
+\newcommand{\zap}{}
+\newcommand{\bao}{}
+
+%%%----------------------------------------------------------
+
+% Einstellungen der Diplomarbeit
+
+\title{Entwicklung eines intelligenten Fitnesstrackers}
+
+\abteilung{Elektronik und\\Technische Informatik}
+
+\schwerpunkt{}
+
+\studienort{Mödling}
+
+\schule{HTBLuVA Mödling}
+
+\schullogo{htlmd0.jpg}
+
+\abgabejahr{2026/27}
+
+% Betreuer
+
+\betreuerA{Prof.\ Dipl.-Ing.\ Christian Czaker}
+\betreuerB{}
+\betreuerC{}
+\betreuerD{}
+
+% Schüler 1
+
+\schuelerA{Benjamin STREITRIEGL}
+
+\evidenzA{5BHEL-14}
+
+\subthemaA{Entwicklung der Benutzeroberfläche sowie der Home-, Trainings- und Ernährungsfunktionen}
+
+% Schüler 2
+
+\schuelerB{Dominik BUTKA}
+
+\evidenzB{5BHEL-05}
+
+\subthemaB{Entwicklung des KI-gestützten Coaches sowie der Analyse-, Fortschritts- und Gesundheitsfunktionen}
+
+% Weitere Schüler
+
+\schuelerC{}
+\evidenzC{}
+\subthemaC{}
+
+\schuelerD{}
+\evidenzD{}
+\subthemaD{}
+
+\schuelerE{}
+\evidenzE{}
+\subthemaE{}
+
+%%%----------------------------------------------------------
+
+\frontmatter
+
+\maketitle
+
+\tableofcontents
+
+%%%----------------------------------------------------------
+
+\include{vorwort}
+
+\include{dokumentation}
+
+\include{kurzfassung}
+
+\include{abstract}
+
+%%%----------------------------------------------------------
+
+% Hauptteil
+
+\mainmatter
+
+%%%----------------------------------------------------------
+
+\include{einleitung}
+
+%%%----------------------------------------------------------
+
+\chapter{Individuelle Aufgabenstellungen}
+
+\section{Benjamin Streitriegl}
+
+\str
+
+\begin{itemize}
+    \item Recherche bestehender Fitness-Apps
+    \item Entwicklung des User Interfaces
+    \item Umsetzung der Home-Funktionen
+    \item Umsetzung der Trainingsfunktionen
+    \item Umsetzung der Ernährungsfunktionen
+    \item Dokumentation der umgesetzten Funktionen
+\end{itemize}
+
+\section{Dominik Butka}
+
+\but
+
+\begin{itemize}
+    \item Recherche zu KI-gestützten Fitness-Anwendungen
+    \item Entwicklung des Coaches
+    \item Umsetzung der Analysefunktionen
+    \item Umsetzung der Fortschrittsfunktionen
+    \item Umsetzung der Gesundheitsfunktionen
+    \item Dokumentation der umgesetzten Funktionen
+\end{itemize}
+
+\section{Gemeinsame Aufgabenstellungen}
+
+\begin{itemize}
+    \item Recherche zum Thema Fitness-App mit Coach
+    \item Konzept der Fitness-Anwendung mit Coach
+    \item Berechnung von Kalorien- und Makronährstoffzielen
+    \item Mockups für Bedienoberfläche und Auswertungen
+    \item Gemeinsame Tests des Prototyps
+    \item Gemeinsame Dokumentation der Diplomarbeit
+    \item Recherche der Anforderungen für eine mögliche Veröffentlichung der Anwendung
+\end{itemize}
+
+%%%----------------------------------------------------------
+
+\include{diplomschrift}
+
+\include{latex}
+
+\include{faq}
+
+\include{abbildungen}
+
+\include{mathematik}
+
+\include{literatur}
+
+\include{drucken}
+
+\include{word}
+
+\include{schluss}
+
+%%%----------------------------------------------------------
+
+% Anhang
+
+\appendix
+
+%\include{anhang_a}
+
+\include{anhang_b}
+
+\include{anhang_c}
+
+\include{anhang_d}
+
+%%%----------------------------------------------------------
+
+% Glossar
+
+\clearpage
+
+\printglossaries
+
+% Index
+
+\clearpage
+
+\chapter*{Index}
+
+\addcontentsline{toc}{chapter}{Index}
+
+\printindex[allgemein]
+
+\printindex
+
+\printindex[name]
+
+\printindex[title]
+
+% Literaturverzeichnis
+
+\clearpage
+
+\addcontentsline{toc}{chapter}{\bibname}
+
+\printbibliography
+
+%%%----------------------------------------------------------
+
+% Messbox zur Druckkontrolle
+
+%\include{messbox}
+
+\end{document}

@@ -1,0 +1,33 @@
+\chapter{Resultate}
+\label{cha:Resultate}
+
+\section{Umsetzung des Home-Dashboards}
+\str
+Auf Basis der in Kap.~\ref{cha:Methodik} beschriebenen Architektur wurde ein erster interaktiver Prototyp des Home-Dashboards realisiert. Die Startseite fasst tägliche Kalorienziele, absolvierte Trainingseinheiten sowie aktuelle Vitaldaten\index{Vitaldaten} kompakt in einzelnen Karten zusammen.
+
+Abb.~\ref{fig:dashboard} stellt die aktuelle Ansicht des Dashboard-Prototyps als \emph{Pixelgrafik}\index{Pixelgrafik}\index[allgemein]{Pixelgrafik} im PNG-Format dar. Pixelgrafiken eignen sich insbesondere für Screenshots, Fotografien und rasterbasierte Benutzeroberflächen-Vorschauen.
+
+\begin{figure}[htbp]
+  \centering
+  \FramePic{\includegraphics[width=0.92\textwidth]{ui_dashboard_pixel.png}}
+  \caption{UI-Prototyp des Fitness-App-Dashboards mit Kalorienziel, Training und Wochenfortschritt (Pixelgrafik im PNG-Format).}
+  \label{fig:dashboard}
+\end{figure}
+
+\section{Auswertung von Trainings- und Vitaldaten}
+Zur Validierung der erhobenen Trainings- und Aktivitätsdaten wurde zusätzlich ein Auswertungsskript in Python\index{Python}\index[allgemein]{Python} erstellt. Listing~\ref{lst:vitaldaten} zeigt die Berechnung der durchschnittlichen wöchentlichen Aktivitätsminuten inklusive Schwellwertprüfung.
+
+\begin{lstlisting}[language=Python, caption={Auswertung der wöchentlichen Aktivitätsminuten in Python.}, label={lst:vitaldaten}]
+def evaluate_weekly_activity(minutes_per_day: list[int], goal: int = 45) -> dict:
+    """Berechnet Durchschnitt und Zielerreichung einer Trainingswoche."""
+    total_minutes = sum(minutes_per_day)
+    average_minutes = total_minutes / len(minutes_per_day)
+    days_on_target = sum(1 for m in minutes_per_day if m >= goal)
+    return {
+        "total": total_minutes,
+        "average": round(average_minutes, 1),
+        "days_on_target": days_on_target,
+    }
+\end{lstlisting}
+
+In Verbindung mit den in Abb.~\ref{fig:dashboard} dargestellten Wochenbalken ermöglicht die Funktion aus Listing~\ref{lst:vitaldaten} eine nachvollziehbare Fortschrittskontrolle\index{Fortschrittskontrolle} für den Benutzer.
